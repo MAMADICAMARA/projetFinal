@@ -1,0 +1,4 @@
+.env
+#le fichier des variables d'environnement
+/node_modules
+#le dossier des modules Node.js

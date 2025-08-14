@@ -1,0 +1,86 @@
+Voici des exemples de requêtes HTTP pour tester votre API de gestion des tâches d’équipe :
+
+Authentification
+Inscription
+
+POST /api/auth/register
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "email": "alice@email.com",
+  "password": "motdepasse123"
+}
+
+connexion
+POST /api/auth/login
+Content-Type: application/json
+
+{
+  "email": "alice@email.com",
+  "password": "motdepasse123"
+}
+
+Membre d'equipe
+Ajouter un membre d'équipe
+POST /api/team
+Authorization: Bearer <votre_token>
+Content-Type: application/json
+
+{
+  "name": "Bob",
+  "email": "bob@email.com",
+  "role": "developer"
+}
+
+Obtenir les membres de l'équipe
+GET /api/team
+Authorization: Bearer <votre_token>
+
+modifier le rôle d'un membre de l'équipe
+
+PUT /api/team/<id_du_membre>
+Authorization: Bearer <votre_token>
+Content-Type: application/json
+
+{
+  "role": "manager"
+}
+Supprimer un membre de l'équipe
+DELETE /api/team/<id_du_membre>
+Authorization: Bearer <votre_token>
+
+Tâches
+exemples 
+Créer une tâche
+POST /api/tasks
+Authorization: Bearer <votre_token>
+Content-Type: application/json
+
+{
+  "title": "Préparer la réunion",
+  "description": "Organiser la réunion de lundi",
+  "assignedTo": "689c68347c13bf03eb336b34",
+  "dueDate": "2025-08-20"
+}
+Obtenir toutes les tâches
+GET /api/tasks?page=1&limit=10
+Authorization: Bearer <votre_token>
+
+voire une tache spécifique
+GET /api/tasks/<id_tache>
+Authorization: Bearer <votre_token>
+
+Modifier une tâche
+
+PATCH /api/tasks/<id_tache>
+Authorization: Bearer <votre_token>
+Content-Type: application/json
+
+{
+  "status": "completed"
+}
+Supprimer une tâche
+
+DELETE /api/tasks/<id_tache>
+Authorization: Bearer <votre_token>
